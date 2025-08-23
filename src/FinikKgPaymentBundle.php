@@ -18,11 +18,11 @@ class FinikKgPaymentBundle extends AbstractBundle
             ->addDefaultsIfNotSet()
             ->children()
                 ->scalarNode('public_key')
-                    ->info('The key used to sign tokens (useless for HMAC). If not set, the key will be automatically computed from the secret key.')
+                    ->info('The key used by Finik.kg to verify your requests.')
                     ->defaultNull()
                 ->end()
                 ->scalarNode('secret_key')
-                    ->info('The key used to sign tokens. It can be a raw secret (for HMAC), a raw RSA/ECDSA key or the path to a file itself being plaintext or PEM.')
+                    ->info('The key used to sign data requests.')
                     ->defaultNull()
                 ->end()
                 ->scalarNode('pass_phrase')
@@ -58,18 +58,19 @@ class FinikKgPaymentBundle extends AbstractBundle
         ContainerBuilder      $builder
     ): void
     {
-        $container->import(__DIR__ . '/Resources/console.xml');
+        $container->import(__DIR__ . '/Resources/config/console.xml');
         $container
             ->services()
-            ->get('finik_kg_payment.generate_keys_command')
+            ->get('finik_kg.generate_keys_command')
             ->class(GenerateKeysCommand::class)
             ->arg(1, $config['secret_key'])
             ->arg(2, $config['public_key'])
             ->arg(3, $config['pass_phrase'])
         ;
+        $container->import(__DIR__ . '/Resources/config/payment_manager.xml');
         $container
             ->services()
-            ->get('finik_kg_payment.payment_manager')
+            ->get('finik_kg.payment_manager')
             ->class(PaymentManager::class)
             ->arg(0, $config['base_url'])
             ->arg(1, $config['redirect_url'])

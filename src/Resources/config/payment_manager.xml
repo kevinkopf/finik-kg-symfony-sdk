@@ -5,14 +5,7 @@
            xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
 
     <services>
-        <service id="finik_kg_payment.generate_keys_command" class="KevinKopf\FinikKgPaymentBundle\Command\GenerateKeysCommand">
-            <argument type="service" id="filesystem" />
-            <argument />
-            <argument />
-            <argument />
-            <tag name="console.command" command="finik:generate-keys" />
-        </service>
-        <service id="finik_kg_payment.payment_manager" class="KevinKopf\FinikKgPaymentBundle\Payment\PaymentManager">
+        <service id="finik_kg.payment_manager" class="KevinKopf\FinikKgPaymentBundle\Payment\PaymentManager">
             <argument />
             <argument />
             <argument />
