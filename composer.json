@@ -1,0 +1,25 @@
+{
+    "name": "kevinkopf/finik-kg-symfony-bundle",
+    "description": "This is the Symfony bundle to integrate Finik.kg payment system into your application.",
+    "license": "MIT",
+    "type": "symfony-bundle",
+    "require": {
+        "php": ">=8.0",
+        "ext-openssl": "*",
+        "symfony/framework-bundle": "~6.1||~7.0",
+        "symfony/console": "~6.1||~7.0",
+        "symfony/yaml": "~6.1||~7.0",
+        "guzzlehttp/guzzle": "^7.9"
+    },
+    "autoload": {
+        "psr-4": {
+            "KevinKopf\\FinikKgPaymentBundle\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Kevin Kopf",
+            "homepage": "https://kevinkopf.dev"
+        }
+    ]
+}
